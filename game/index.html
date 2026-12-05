@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Far Chart — a survey of the Hush Sector</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%23ffd76a'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">FAR CHART</span>
+      <span class="brand-sub">SV Second Lantern · Hush Sector survey</span>
+    </div>
+    <div class="resources" id="resources"></div>
+    <div class="hud-buttons">
+      <button id="btn-burn" title="Feed hull plating to the converters for fuel">Emergency burn</button>
+      <button id="btn-sound" title="Toggle sound (M)">Sound: on</button>
+      <button id="btn-help" title="How to play (H)">Help</button>
+      <button id="btn-restart" title="Start a new voyage">New voyage</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="mapwrap">
+      <canvas id="map"></canvas>
+      <div id="maphint">Click a system to plot it · double-click to jump · drag to pan · wheel to zoom</div>
+    </section>
+    <aside id="panel"></aside>
+  </main>
+
+  <section id="logwrap">
+    <h3>Captain's Log</h3>
+    <div id="log"></div>
+  </section>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="sheet title-sheet">
+    <div class="title-kicker">THE FAR CHART OFFICE PRESENTS</div>
+    <h1>FAR CHART</h1>
+    <p class="title-story">A century ago the Meridian Choir went quiet, and the sector they tended
+    fell into the Hush. Their five <strong>Echo Vaults</strong> still sleep on deep worlds,
+    holding seeds, songs and star-tables the Office would very much like back.</p>
+    <p class="title-story">You are the captain of the survey ship <strong>Second Lantern</strong>.
+    Chart the sector star by star, scan its worlds, land where the landing is good —
+    and bring all five vaults home to <strong>Home Beacon</strong>. Mind your fuel.
+    Mind your hull. The deep pays better, and bites harder.</p>
+    <div class="title-seed">Sector seed <span id="seed-label"></span> · every seed grows a different sector</div>
+    <button id="btn-begin" class="big">Begin the survey</button>
+    <div class="title-keys">Mouse: select, double-click to jump, drag to pan, wheel to zoom ·
+    Keys: <b>J</b> jump · <b>S</b> scan · <b>H</b> help · <b>M</b> sound</div>
+  </div>
+</div>
+
+<div id="event-modal" class="overlay hidden">
+  <div class="sheet event-sheet">
+    <div class="event-kicker">ENCOUNTER</div>
+    <h2 id="event-title"></h2>
+    <p id="event-text"></p>
+    <div id="event-options"></div>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="sheet end-sheet">
+    <div class="event-kicker" id="end-kicker">VOYAGE COMPLETE</div>
+    <h2 id="end-title"></h2>
+    <p id="end-story"></p>
+    <table id="end-table"></table>
+    <div id="end-score"></div>
+    <button id="btn-again" class="big">Chart a new sector</button>
+  </div>
+</div>
+
+<div id="help-modal" class="overlay hidden">
+  <div class="sheet help-sheet">
+    <h2>How to captain the Second Lantern</h2>
+    <ul>
+      <li><strong>Goal.</strong> Recover the <strong>5 Echo Vaults</strong> hidden on deep worlds (depth ≳ 0.5) and return to <strong>Home Beacon</strong>.</li>
+      <li><strong>Jump.</strong> Click a system to plot it; systems inside the green ring are in jump range. Fuel is charged by distance — route through near stars, not across the map.</li>
+      <li><strong>Scan, then survey.</strong> Scanning a system (1 cycle) resolves its worlds and flags anomalies. Surveying a world costs 2 fuel and pays data and samples — with a chance the surface argues back.</li>
+      <li><strong>Fuel.</strong> Buy it at starports (⚓) for data, scoop it from gas giants (once per visit), or feed the hull to the converters with an emergency burn.</li>
+      <li><strong>Ports.</strong> Home Beacon and three deep starports sell fuel, patch hull, and fit refits — a bigger engine, deeper tanks, a longer scanner, plating, a survey rig.</li>
+      <li><strong>The deep.</strong> Worlds far from home pay more data and samples, and their hazards and encounters grow teeth. Vault hints are worth chasing: some encounters will pin a vault on your chart.</li>
+      <li><strong>Losing.</strong> Hull at zero is the end. So is drifting out of fuel with nothing to scoop and nothing left to burn.</li>
+    </ul>
+    <button id="btn-close-help" class="big">Back to the chart</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
